@@ -98,11 +98,7 @@ if num_votos >= total_esperado:
     csv = tabela_final.to_csv().encode('utf-8')
     st.download_button("📥 Baixar Resultado Final", csv, "resultado_final_grupo.csv", "text/csv")
     
-    # Bônus (Regra do PDF: Se todos 13-15, nota 10 para o grupo)
-    vals = tabela_final["SOMA (Máx 15)"].tolist()
-    if all(v >= 13 for v in vals):
-        st.balloons()
-        st.info("🌟 PARABÉNS! Todos ficaram entre 13 e 15 pontos. O grupo todo recebe nota máxima!")
+    
 
 # --- CENÁRIO B: VOTAÇÃO EM ANDAMENTO ---
 else:
